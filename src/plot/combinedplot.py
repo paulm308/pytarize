@@ -7,7 +7,7 @@ from math import isclose
 
 
 class CombinedPlot(BasePlot):
-    def transform_data(self, data: dict[str, pd.DataFrame]) -> list[tuple[str, list[float], list[float], Optional[int]]]:
+    def transform_data(self, data: dict[str, pd.DataFrame]) -> list[tuple[str, list[float], list[float], Optional[int | float]]]:
         """
         Transforms the data in to a horserace representation.
 
@@ -132,6 +132,8 @@ class CombinedPlot(BasePlot):
                     kbest_events.append((best, +1))
                     if second is not None:
                         kbest_events.append((second, -1))
+                elif self.cfg.atr["kbest"] is not None and len(valid) >= self.cfg.atr["kbest"]:
+                    kbest_events.append((sorted_times[self.cfg.atr["kbest"] - 1], 0))
                 if len(folder_names) == 1:
                     vws_events.append((worst, +1))
                 elif len(valid) == len(folder_names):
@@ -240,14 +242,16 @@ class CombinedPlot(BasePlot):
         if self.cfg.atr["cdf"]:
             res = sorted(res, key=lambda c: c[2][-1])
 
-        if self.cfg.atr["show_final_score"]:
-            for i, curve in enumerate(res):
-                res[i] = curve[0], curve[1], curve[2], int(curve[2][-1])
-
         # create curves relative to the sota curve
         if self.cfg.atr["relative"]:
             res = self.relative_result(res, sota_xs, sota_ys)
 
+        if self.cfg.atr["show_final_score"]:
+            for i, curve in enumerate(res):
+                if self.cfg.atr["relative"]:
+                    res[i] = curve[0], curve[1], curve[2], round(curve[2][-1], 3)
+                    continue
+                res[i] = curve[0], curve[1], curve[2], int(curve[2][-1])
         return res
 
     def is_base_curve(self, ys: list[float]) -> bool:
@@ -431,7 +435,7 @@ class CombinedPlot(BasePlot):
         if self.cfg.atr["show_final_score"] and not self.cfg.atr["show_solved"]:
             print("--show-final-score (-sfc) has no effect if --show-solved is not used")
 
-    def create_plot(self, data: list[tuple[str, list[float], list[float], Optional[int]]]):
+    def create_plot(self, data: list[tuple[str, list[float], list[float], Optional[int | float]]]):
         """
         This function is responsible for creating and styling the plot.
 

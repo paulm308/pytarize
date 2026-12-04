@@ -44,7 +44,7 @@ class LinePlot(BasePlot):
 
         return transformed
 
-    def create_individual_plot_args(self, folder_name: str, style_cycle, xs: list[float], ys: list[float], num_in_label: Optional[int]):
+    def create_individual_plot_args(self, folder_name: str, style_cycle, xs: list[float], ys: list[float], num_in_label: Optional[int | float]):
         """
         Creates the arguments and keyword arguments used by plt.plot.
         This affects the styling of the individual plot lines such as the name in the legend.
@@ -113,7 +113,7 @@ class LinePlot(BasePlot):
         if self.cfg.atr["plain"]:
             utils.change_tick_notation_label(ax, None, None, self.cfg)
 
-    def create_plot(self, data: list[tuple[str, list[float], list[float], Optional[int]]]):
+    def create_plot(self, data: list[tuple[str, list[float], list[float], Optional[int | float]]]):
         """
         This function is responsible for creating and styling the plot.
 
