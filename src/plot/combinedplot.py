@@ -245,6 +245,10 @@ class CombinedPlot(BasePlot):
         # create curves relative to the sota curve
         if self.cfg.atr["relative"]:
             res = self.relative_result(res, sota_xs, sota_ys)
+            if len(res) >= 2 and res[1][0] == "VWS" and res[0][0] == "VMS" and isclose(res[0][2][-1], res[1][2][1]):
+                cp = res[0]
+                res[0] = tuple(res[1])
+                res[1] = tuple(cp)
 
         if self.cfg.atr["show_final_score"]:
             for i, curve in enumerate(res):
