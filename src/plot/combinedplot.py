@@ -25,6 +25,7 @@ class CombinedPlot(BasePlot):
 
         # merge tables on common benchmarks
         dfs = [data[folder_name] for folder_name in folder_names]
+        timeout = dfs[0]["tlim"][0]
 
         # this only works if solvers are correct
         if "--sat" in self.cfg.zummarize_cli:
@@ -256,6 +257,21 @@ class CombinedPlot(BasePlot):
                     res[i] = curve[0], curve[1], curve[2], round(curve[2][-1], 3)
                     continue
                 res[i] = curve[0], curve[1], curve[2], int(curve[2][-1])
+
+        # metrics:
+        if self.cfg.atr["fas"]:
+            print("FAS | " + " | ".join([f"{curve[0]}: {curve[2][-1]}" for curve in res]))
+        if self.cfg.atr["md"]:
+            print("MD | " + " | ".join([f"{curve[0]}: {max([abs(y) for y in curve[2]])}" for curve in res]))
+        if self.cfg.atr["al"]:
+            als = []
+            for curve in res:
+                area = sum([curve[2][i] * (curve[1][i + 1] - curve[1][i]) for i in range(len(curve[2]) - 1)])
+                area += curve[2][-1] * (timeout - curve[1][-1])
+                al = area / float(timeout)
+                als.append(f"{curve[0]}: {al}")
+            print("AL | " + " | ".join(als))
+
         return res
 
     def is_base_curve(self, ys: list[float]) -> bool:
