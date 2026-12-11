@@ -103,24 +103,15 @@ class CombinedPlot(BasePlot):
             if self.cfg.atr["vbs_1"]:
                 for i, t in valid:
                     if isclose(t, best):
-                        if folder_names[i] not in vbs_1.keys():
-                            vbs_1.update({folder_names[i]: 1 / len(best_solvers)})
-                        else:
-                            vbs_1[folder_names[i]] += 1 / len(best_solvers)
+                        vbs_1[folder_names[i]] += 1 / len(best_solvers)
             # vbs_2:
             if self.cfg.atr["vbs_2"]:
                 for i, t in valid:
-                    if folder_names[i] not in vbs_2.keys():
-                        vbs_2.update({folder_names[i]: best / t})
-                    else:
-                        vbs_2[folder_names[i]] += best / t
+                    vbs_2[folder_names[i]] += best / t
             # vbs_3:
             if self.cfg.atr["vbs_3"]:
                 for i, t in valid:
-                    if folder_names[i] not in vbs_3.keys():
-                        vbs_3.update({folder_names[i]: 1 / len(valid)})
-                    else:
-                        vbs_3[folder_names[i]] += 1 / len(valid)
+                    vbs_3[folder_names[i]] += 1 / len(valid)
 
             # --kbest-base
             if self.cfg.atr["kbest_base"] is not None and self.cfg.atr["kbest_base"] <= len(sorted_times) and self.cfg.atr["kbest_base"] >= 1:
@@ -286,6 +277,7 @@ class CombinedPlot(BasePlot):
                 res[0] = tuple(res[1])
                 res[1] = tuple(cp)
 
+        solved_instances = {curve[0]: curve[3] for curve in res}
         if self.cfg.atr["show_final_score"]:
             for i, curve in enumerate(res):
                 if self.cfg.atr["relative"]:
@@ -330,7 +322,8 @@ class CombinedPlot(BasePlot):
                 else:
                     vbs3.append(f"{folder_name}: -1.0")
             print("VBS\\_3 | " + " | ".join(vbs3))
-
+        if self.cfg.atr["sc"]:
+            print("SC | " + " | ".join([f"{curve[0]}: {solved_instances[curve[0]]}" for curve in res]))
         return res
 
     def is_base_curve(self, ys: list[float]) -> bool:

@@ -1074,7 +1074,6 @@ These arguments are processed by pytarize. Using these arguments alone will not 
             <td colspan="3" valign="top">Prints the values of the average lead (AL) in the terminal.
             </td>
         </tr>
-                </tr>
         <tr valign="top">
             <td valign="top"><code>--vbs1</code></td>
             <td valign="top"><code>vbs1</code></td>
@@ -1087,7 +1086,6 @@ These arguments are processed by pytarize. Using these arguments alone will not 
             <td colspan="3" valign="top">Prints the values of the vbs1 metric in the terminal.
             </td>
         </tr>
-                </tr>
         <tr valign="top">
             <td valign="top"><code>--vbs2</code></td>
             <td valign="top"><code>vbs2</code></td>
@@ -1100,7 +1098,6 @@ These arguments are processed by pytarize. Using these arguments alone will not 
             <td colspan="3" valign="top">Prints the values of the vbs2 metric in the terminal.
             </td>
         </tr>
-                </tr>
         <tr valign="top">
             <td valign="top"><code>--vbs3</code></td>
             <td valign="top"><code>vbs3</code></td>
@@ -1111,6 +1108,18 @@ These arguments are processed by pytarize. Using these arguments alone will not 
         <tr>
             <td colspan="2" valign="top"><b>Description:</b></td>
             <td colspan="3" valign="top">Prints the values of the vbs3 metric in the terminal.
+            </td>
+        </tr>
+        <tr valign="top">
+            <td valign="top"><code>--sc</code></td>
+            <td valign="top"><code>sc</code></td>
+            <td valign="top"><code>bool</code></td>
+            <td valign="top">combinedplot</td>
+            <td valign="top"><pre><code>sc: true</code></pre>
+        </tr>
+        <tr>
+            <td colspan="2" valign="top"><b>Description:</b></td>
+            <td colspan="3" valign="top">Prints the values of the solved count (SC) metric in the terminal.
             </td>
         </tr>
     </tbody>
