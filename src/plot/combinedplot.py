@@ -53,6 +53,9 @@ class CombinedPlot(BasePlot):
         vws_events = []
         kbest_label_number = 0
         vws_label_number = 0
+        vbs_1 = {}
+        vbs_2 = {}
+        vbs_3 = {}
 
         base_idx = -1
         if self.cfg.atr["horse"] and self.cfg.atr["base"] is not None and self.cfg.atr["base"] in folder_names:
@@ -90,7 +93,30 @@ class CombinedPlot(BasePlot):
             sorted_times = sorted(times)
             second = (sorted_times[1] if len(sorted_times) > 1 else None)
             # only strictly best solvers get credit in unique:
-            best_solvers = [(i, t) for i, t in valid if t == best]
+            best_solvers = [(i, t) for i, t in valid if isclose(t, best)]
+
+            # vbs_1:
+            if self.cfg.atr["vbs_1"]:
+                for i, t in valid:
+                    if isclose(t, best):
+                        if folder_names[i] not in vbs_1.keys():
+                            vbs_1.update({folder_names[i]: 1 / len(best_solvers)})
+                        else:
+                            vbs_1[folder_names[i]] += 1 / len(best_solvers)
+            # vbs_2:
+            if self.cfg.atr["vbs_2"]:
+                for i, t in valid:
+                    if folder_names[i] not in vbs_2.keys():
+                        vbs_2.update({folder_names[i]: best / t})
+                    else:
+                        vbs_2[folder_names[i]] += best / t
+            # vbs_3:
+            if self.cfg.atr["vbs_3"]:
+                for i, t in valid:
+                    if folder_names[i] not in vbs_3.keys():
+                        vbs_3.update({folder_names[i]: 1 / len(valid)})
+                    else:
+                        vbs_3[folder_names[i]] += 1 / len(valid)
 
             # --kbest-base
             if self.cfg.atr["kbest_base"] is not None and self.cfg.atr["kbest_base"] <= len(sorted_times) and self.cfg.atr["kbest_base"] >= 1:
@@ -271,6 +297,30 @@ class CombinedPlot(BasePlot):
                 al = area / float(timeout)
                 als.append(f"{curve[0]}: {al}")
             print("AL | " + " | ".join(als))
+        if self.cfg.atr["vbs_1"]:
+            vbs1 = []
+            for folder_name, _, _, _ in res:
+                if folder_name in vbs_1.keys():
+                    vbs1.append(f"{folder_name}: {vbs_1[folder_name]}")
+                else:
+                    vbs1.append(f"{folder_name}: -1.0")
+            print("VBS\\_1 | " + " | ".join(vbs1))
+        if self.cfg.atr["vbs_2"]:
+            vbs2 = []
+            for folder_name, _, _, _ in res:
+                if folder_name in vbs_2.keys():
+                    vbs2.append(f"{folder_name}: {vbs_2[folder_name]}")
+                else:
+                    vbs2.append(f"{folder_name}: -1.0")
+            print("VBS\\_2 | " + " | ".join(vbs2))
+        if self.cfg.atr["vbs_3"]:
+            vbs3 = []
+            for folder_name, _, _, _ in res:
+                if folder_name in vbs_3.keys():
+                    vbs3.append(f"{folder_name}: {vbs_3[folder_name]}")
+                else:
+                    vbs3.append(f"{folder_name}: -1.0")
+            print("VBS\\_3 | " + " | ".join(vbs3))
 
         return res
 
