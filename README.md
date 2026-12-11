@@ -1027,7 +1027,7 @@ These arguments are processed by pytarize. Using these arguments alone will not 
             </td>
         </tr>
         <tr valign="top">
-            <td valign="top"><code>--vws-label</code><code>-sfc</code></td>
+            <td valign="top"><code>--vws-label</code></td>
             <td valign="top"><code>vws_label</code></td>
             <td valign="top"><code>str</code></td>
             <td valign="top">combinedplot</td>
@@ -1036,6 +1036,42 @@ These arguments are processed by pytarize. Using these arguments alone will not 
         <tr>
             <td colspan="2" valign="top"><b>Description:</b></td>
             <td colspan="3" valign="top">Set the label of the virtual worst solver in the legend.
+            </td>
+        </tr>
+        <tr valign="top">
+            <td valign="top"><code>--fas</code></td>
+            <td valign="top"><code>fas</code></td>
+            <td valign="top"><code>bool</code></td>
+            <td valign="top">combinedplot</td>
+            <td valign="top"><pre><code>fas: true</code></pre>
+        </tr>
+        <tr>
+            <td colspan="2" valign="top"><b>Description:</b></td>
+            <td colspan="3" valign="top">Prints the values of the final aggregated score (FAS) in the terminal.
+            </td>
+        </tr>
+        <tr valign="top">
+            <td valign="top"><code>--md</code></td>
+            <td valign="top"><code>md</code></td>
+            <td valign="top"><code>bool</code></td>
+            <td valign="top">combinedplot</td>
+            <td valign="top"><pre><code>md: true</code></pre>
+        </tr>
+        <tr>
+            <td colspan="2" valign="top"><b>Description:</b></td>
+            <td colspan="3" valign="top">Prints the values of the maximum difference (MD) in the terminal.
+            </td>
+        </tr>
+        <tr valign="top">
+            <td valign="top"><code>--al</code></td>
+            <td valign="top"><code>al</code></td>
+            <td valign="top"><code>bool</code></td>
+            <td valign="top">combinedplot</td>
+            <td valign="top"><pre><code>al: true</code></pre>
+        </tr>
+        <tr>
+            <td colspan="2" valign="top"><b>Description:</b></td>
+            <td colspan="3" valign="top">Prints the values of the average lead (AL) in the terminal.
             </td>
         </tr>
     </tbody>
