@@ -56,6 +56,10 @@ class CombinedPlot(BasePlot):
         vbs_1 = {}
         vbs_2 = {}
         vbs_3 = {}
+        for folder_name in folder_names:
+            vbs_1.update({folder_name: 0.})
+            vbs_2.update({folder_name: 0.})
+            vbs_3.update({folder_name: 0.})
 
         base_idx = -1
         if self.cfg.atr["horse"] and self.cfg.atr["base"] is not None and self.cfg.atr["base"] in folder_names:
@@ -263,6 +267,11 @@ class CombinedPlot(BasePlot):
             mask = ~(np.isnan(x) | np.isnan(y))
             cleaned.append((curve[0], x[mask], y[mask], *curve[3:]))
         res = cleaned
+
+        # handle case where a curve does not contain any datapoint
+        for i, curve in enumerate(res):
+            if len(curve[2]) == 0:
+                res[i] = curve[0], [0., float(timeout)], [0., 0.], curve[3]
 
         # sort curves by area under curve
         res = sorted(res, key=lambda c: np.trapezoid(c[2], c[1]))
