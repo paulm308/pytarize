@@ -53,14 +53,10 @@ class CombinedPlot(BasePlot):
         vws_events = []
         kbest_label_number = 0
         vws_label_number = 0
-        vbs_1 = {}
-        vbs_2 = {}
-        vbs_3 = {}
-        for folder_name in folder_names:
-            vbs_1.update({folder_name: 0.})
-            vbs_2.update({folder_name: 0.})
-            vbs_3.update({folder_name: 0.})
-
+        vbs_1 = {folder_name: 0. for folder_name in folder_names}
+        vbs_2 = {folder_name: 0. for folder_name in folder_names}
+        vbs_3 = {folder_name: 0. for folder_name in folder_names}
+        par = {folder_name: 0. for folder_name in folder_names}
         base_idx = -1
         if self.cfg.atr["horse"] and self.cfg.atr["base"] is not None and self.cfg.atr["base"] in folder_names:
             base_idx = folder_names.index(self.cfg.atr["base"])
@@ -112,6 +108,8 @@ class CombinedPlot(BasePlot):
             if self.cfg.atr["vbs_3"]:
                 for i, t in valid:
                     vbs_3[folder_names[i]] += 1 / len(valid)
+            # par:
+            self.update_par_inplace(valid, invalid, par, folder_names, timeout)
 
             # --kbest-base
             if self.cfg.atr["kbest_base"] is not None and self.cfg.atr["kbest_base"] <= len(sorted_times) and self.cfg.atr["kbest_base"] >= 1:
@@ -324,7 +322,16 @@ class CombinedPlot(BasePlot):
             print("VBS\\_3 | " + " | ".join(vbs3))
         if self.cfg.atr["sc"]:
             print("SC | " + " | ".join([f"{curve[0]}: {solved_instances[curve[0]]}" for curve in res]))
+        if self.cfg.atr["par"] is not None:
+            print(f"PAR{self.cfg.atr['par']} | " + " | ".join([f"{curve[0]}: {par[curve[0]] / merged.shape[0] if curve[0] in par.keys() else -1.0}" for curve in res]))
         return res
+
+    def update_par_inplace(self, valid: list[tuple[int, float]], invalid: list[tuple[int, float]], par: dict[str, float], folder_names: list[str], timeout: float):
+        if self.cfg.atr["par"] is not None:
+            for i, t in valid:
+                par[folder_names[i]] += t
+            for i, t in invalid:
+                par[folder_names[i]] += timeout * self.cfg.atr["par"]
 
     def is_base_curve(self, ys: list[float]) -> bool:
         """

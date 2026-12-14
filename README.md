@@ -1122,6 +1122,18 @@ These arguments are processed by pytarize. Using these arguments alone will not 
             <td colspan="3" valign="top">Prints the values of the solved count (SC) metric in the terminal.
             </td>
         </tr>
+        <tr valign="top">
+            <td valign="top"><code>--par</code></td>
+            <td valign="top"><code>par</code></td>
+            <td valign="top"><code>int</code></td>
+            <td valign="top">combinedplot</td>
+            <td valign="top"><pre><code>par: 2</code></pre>
+        </tr>
+        <tr>
+            <td colspan="2" valign="top"><b>Description:</b></td>
+            <td colspan="3" valign="top">Prints the values of the parX metric in the terminal, where x is the input parameter.
+            </td>
+        </tr>
     </tbody>
 </table>
 
