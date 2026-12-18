@@ -288,14 +288,16 @@ class CombinedPlot(BasePlot):
             print("FAS | " + " | ".join([f"{curve[0]}: {curve[2][-1]}" for curve in res]))
         if self.cfg.atr["md"]:
             print("MD | " + " | ".join([f"{curve[0]}: {max([abs(y) for y in curve[2]])}" for curve in res]))
-        if self.cfg.atr["al"]:
-            als = []
+        if self.cfg.atr["ral"] is not None:
+            lamb = self.cfg.atr["ral"]
+            rals = []
             for curve in res:
-                area = sum([curve[2][i] * (curve[1][i + 1] - curve[1][i]) for i in range(len(curve[2]) - 1)])
-                area += curve[2][-1] * (timeout - curve[1][-1])
-                al = area / float(timeout)
-                als.append(f"{curve[0]}: {al}")
-            print("AL | " + " | ".join(als))
+                tl = sum([curve[2][i] * (curve[1][i + 1] - curve[1][i]) for i in range(len(curve[2]) - 1)])
+                tl += curve[2][-1] * (timeout - curve[1][-1])
+                rtl = (lamb - 1) * curve[2][-1] * timeout + tl
+                ral = rtl / (timeout * lamb)
+                rals.append(f"{curve[0]}: {ral}")
+            print(f"RAL{lamb} | " + " | ".join(rals))
         if self.cfg.atr["vbs_1"]:
             vbs1 = []
             for folder_name, _, _, _ in res:

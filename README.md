@@ -1063,15 +1063,15 @@ These arguments are processed by pytarize. Using these arguments alone will not 
             </td>
         </tr>
         <tr valign="top">
-            <td valign="top"><code>--al</code></td>
-            <td valign="top"><code>al</code></td>
-            <td valign="top"><code>bool</code></td>
+            <td valign="top"><code>--ral</code></td>
+            <td valign="top"><code>ral</code></td>
+            <td valign="top"><code>int</code></td>
             <td valign="top">combinedplot</td>
-            <td valign="top"><pre><code>al: true</code></pre>
+            <td valign="top"><pre><code>ral: 2</code></pre>
         </tr>
         <tr>
             <td colspan="2" valign="top"><b>Description:</b></td>
-            <td colspan="3" valign="top">Prints the values of the average lead (AL) in the terminal.
+            <td colspan="3" valign="top">Prints the values of the rewarded average lead (RALx) in the terminal.
             </td>
         </tr>
         <tr valign="top">
@@ -1131,7 +1131,7 @@ These arguments are processed by pytarize. Using these arguments alone will not 
         </tr>
         <tr>
             <td colspan="2" valign="top"><b>Description:</b></td>
-            <td colspan="3" valign="top">Prints the values of the parX metric in the terminal, where x is the input parameter.
+            <td colspan="3" valign="top">Prints the values of the PARx metric in the terminal, where x is the input parameter.
             </td>
         </tr>
     </tbody>
