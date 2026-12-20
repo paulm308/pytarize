@@ -57,6 +57,9 @@ class CombinedPlot(BasePlot):
         vbs_2 = {folder_name: 0. for folder_name in folder_names}
         vbs_3 = {folder_name: 0. for folder_name in folder_names}
         par = {folder_name: 0. for folder_name in folder_names}
+        par_vbs = 0.
+        par_kbest = 0.
+        par_vws = 0.
         base_idx = -1
         if self.cfg.atr["horse"] and self.cfg.atr["base"] is not None and self.cfg.atr["base"] in folder_names:
             base_idx = folder_names.index(self.cfg.atr["base"])
@@ -110,6 +113,17 @@ class CombinedPlot(BasePlot):
                     vbs_3[folder_names[i]] += 1 / len(valid)
             # par:
             self.update_par_inplace(valid, invalid, par, folder_names, timeout)
+            if self.cfg.atr["par"] is not None:
+                par_vbs += best
+                if len(valid) < len(folder_names):
+                    par_vws += self.cfg.atr["par"] * timeout
+                else:
+                    par_vws += worst
+                if self.cfg.atr["kbest"] is not None:
+                    if self.cfg.atr["kbest"] <= len(sorted_times) and self.cfg.atr["kbest"] >= 1:
+                        par_kbest += sorted_times[self.cfg.atr["kbest"] - 1]
+                    else:
+                        par_kbest += self.cfg.atr["par"] * timeout
 
             # --kbest-base
             if self.cfg.atr["kbest_base"] is not None and self.cfg.atr["kbest_base"] <= len(sorted_times) and self.cfg.atr["kbest_base"] >= 1:
@@ -321,7 +335,14 @@ class CombinedPlot(BasePlot):
         if self.cfg.atr["sc"]:
             print("SC | " + " | ".join([f"{curve[0]}: {solved_instances[curve[0]]}" for curve in res]))
         if self.cfg.atr["par"] is not None:
-            print(f"PAR{self.cfg.atr['par']} | " + " | ".join([f"{curve[0]}: {par[curve[0]] / merged.shape[0] if curve[0] in par.keys() else -1.0}" for curve in res]))
+            ls = [f"{curve[0]}: {par[curve[0]] / merged.shape[0]}" for curve in res if curve[0] in par.keys()]
+            if self.cfg.atr["sota"]:
+                ls.append(f"VBS: {par_vbs / merged.shape[0]}")
+            if self.cfg.atr["kbest"] is not None:
+                ls.append(f"VMS: {par_kbest / merged.shape[0]}")
+            if self.cfg.atr["vws"]:
+                ls.append(f"VWS: {par_vws / merged.shape[0]}")
+            print(f"PAR{self.cfg.atr['par']} | " + " | ".join(ls))
         return res
 
     def update_par_inplace(self, valid: list[tuple[int, float]], invalid: list[tuple[int, float]], par: dict[str, float], folder_names: list[str], timeout: float):
