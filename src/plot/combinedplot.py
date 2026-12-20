@@ -262,8 +262,8 @@ class CombinedPlot(BasePlot):
             if len(curve[2]) == 0:
                 res[i] = curve[0], [0., float(timeout)], [0., 0.], curve[3]
 
-        # sort curves by area under curve
-        res = sorted(res, key=lambda c: np.trapezoid(c[2], c[1]))
+        # sort curves by ral2
+        res = sorted(res, key=lambda c: self.compute_ral(c[1], c[2], 2, timeout))
         if self.cfg.atr["cdf"]:
             res = sorted(res, key=lambda c: c[2][-1])
 
@@ -292,11 +292,7 @@ class CombinedPlot(BasePlot):
             lamb = self.cfg.atr["ral"]
             rals = []
             for curve in res:
-                tl = sum([curve[2][i] * (curve[1][i + 1] - curve[1][i]) for i in range(len(curve[2]) - 1)])
-                tl += curve[2][-1] * (timeout - curve[1][-1])
-                rtl = (lamb - 1) * curve[2][-1] * timeout + tl
-                ral = rtl / (timeout * lamb)
-                rals.append(f"{curve[0]}: {ral}")
+                rals.append(f"{curve[0]}: {self.compute_ral(curve[1], curve[2], lamb, timeout)}")
             print(f"RAL{lamb} | " + " | ".join(rals))
         if self.cfg.atr["vbs_1"]:
             vbs1 = []
@@ -334,6 +330,13 @@ class CombinedPlot(BasePlot):
                 par[folder_names[i]] += t
             for i, t in invalid:
                 par[folder_names[i]] += timeout * self.cfg.atr["par"]
+
+    def compute_ral(self, xs: list[float], ys: list[float], lamb: int, timeout: float) -> float:
+        tl = sum([ys[i] * (xs[i + 1] - xs[i]) for i in range(len(ys) - 1)])
+        tl += ys[-1] * (timeout - xs[-1])
+        rtl = (lamb - 1) * ys[-1] * timeout + tl
+        ral = rtl / (timeout * lamb)
+        return ral
 
     def is_base_curve(self, ys: list[float]) -> bool:
         """
